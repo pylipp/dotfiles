@@ -14,7 +14,7 @@ This is a collection of setup scripts, configuration files and notes that I find
 1. Install [Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) with [post-install](https://docs.docker.com/engine/install/linux-postinstall#add-your-user-to-the-docker-group) steps
 1. Install tmux
 1. Install uv
-1. Install nvm
+1. Install nvm and `nvm install --lts`
 
 ### Development utilities
 
@@ -46,15 +46,15 @@ Window manager | `i3` | using `i3status`, `i3lock`, `dunst` and additional scrip
 Terminal | `st` | solarized color scheme
 Shell | `bash` | forked theme from `liquidprompt`
 Terminal multiplexer | `tmux` | plugins loaded by `tpm`
-VCS | `git` | additionally using `hub` for managing GitHub workflows from the CL and `tig` for a git-log TUI. Improved diff using `delta`
+VCS | `git` | additionally using `gh` for managing GitHub workflows from the CL and `tig` for a git-log TUI. Improved diff using `delta`
 Editor | `vim` | built from source, see [personal settings](./vim/startup)
 Editor | `nvim` | installed from binaries via [SDD](./sdd_apps/nvim)
 Python development | [`virtualenvwrapper` fork](https://github.com/pylipp/virtualenvwrapper/tree/use-venv-module) |
-Python app managment | [`pipx`](https://pipxproject.github.io/pipx/)
+Python management | `uv`
 Python REPL | `ptpython` | vi-like editing; usually installing it in venvs
 Python Debugger | `pudb` | vi-like editing; usually installing it in venvs
 Auto environment loading | `direnv` | handy for activating venvs
-Webbrowser | `google-chrome` | https://unix.stackexchange.com/a/777984
+Webbrowser | `firefox` |
 PDF reader | `zathura` |
 In-file search | `ripgrep` |
 Command-line utility | `fzf` |
@@ -65,6 +65,8 @@ Pager | `bat`
 File finder | `fd`
 Image Viewer | `feh` and `sxiv`
 JSON processing | `jq`
+Password management | `pass`
+Command line music player | `mpv` |
 
 ## TODOs
 
