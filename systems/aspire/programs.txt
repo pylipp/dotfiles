@@ -112,6 +112,18 @@ v16.18.0
 npm
 8.19.2
 
+pass
+============================================
+= pass: the standard unix password manager =
+=                                          =
+=                  v1.6.5                  =
+=                                          =
+=             Jason A. Donenfeld           =
+=               Jason@zx2c4.com            =
+=                                          =
+=      http://www.passwordstore.org/       =
+============================================
+
 pulseaudio
 pulseaudio 10.0
 
@@ -170,6 +182,12 @@ Huge version without GUI.  Features included (+) or not (-):
  f-b for $VIMRUNTIME: "/usr/share/vim/vim80"
 Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H     -g -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1       
 Linking: gcc   -L/usr/local/lib -Wl,--as-needed -o vim    -lSM -lICE -lXpm -lXt -lX11 -lXdmcp -lSM -lICE  -lm -ltinfo -lnsl    -ldl           
+
+nvim
+NVIM v0.11.0-dev-2060+g175c09bd66
+Build type: RelWithDebInfo
+LuaJIT 2.1.1741730670
+Run "nvim -V1 -v" for more info
 
 wget
 GNU Wget 1.18 built on linux-gnu.

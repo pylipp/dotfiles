@@ -1,7 +1,7 @@
 auth0=v1.20.0
 bat=v0.13.0
 borg=1.1.18
-circleci=v0.1.22924
+circleci=v1.11.0
 dbeaver=23.1.5
 delta=0.4.0
 diff-so-fancy=v1.2.6
