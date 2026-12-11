@@ -20,17 +20,17 @@ cd -
 if groups $USER | grep -q sudo; then
     # Assume Debian-based distro
     sudo apt-get update && sudo apt-get upgrade -y
-    sudo apt-get install -y wget git zsh gcc g++ make vim python3-venv
+    sudo apt-get install -y wget git
 fi
 
 rm -f ~/.vimrc ~/.vim
 ln -s ~/.files/vimrc ~/.vimrc
 ln -s ~/.files/vim ~/.vim
-vim +qa
+# vim +qa
 
 systems=(aspire)
 if printf '%s\n' "${systems[@]}" | grep -q -P "$(hostname)"; then
-    vim +PlugInstall +qa < /dev/tty
+    # vim +PlugInstall +qa < /dev/tty
 
     command -v wget bash 2>&1 || { echo "sdd dependencies not installed"; exit 1; }
     sdd install $(xargs < ~/.files/systems/"$(hostname)"/sdd.txt)
