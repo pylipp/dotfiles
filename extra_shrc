@@ -92,7 +92,7 @@ wb() {
     month=${1:-$(date +%m)}
     year=${2:-$(date +%Y)}
     lastday=$(date -d "$month/1 + 1 month - 1 day" "+%d")
-    watson report --no-pager --from "$year"-"$month"-01 --to "$year"-"$month-$lastday" --project boxtribute --tag 2024
+    watson report --no-pager --from "$year"-"$month"-01 --to "$year"-"$month-$lastday" --project boxtribute --tag 2026
     printf "\n"
     watson report --no-pager --json --from "$year"-"$month"-01 --to "$year"-"$month-$lastday" --project boxtribute \
         --tag general-consolidation \
@@ -101,10 +101,12 @@ wb() {
         --tag prototyping \
         --tag release-coordination \
         --tag basic-maintenance \
+        --tag cisco \
         --tag cisco-data \
         --tag cisco-sheets \
         --tag cisco-coord \
         --tag cisco-usertraining \
+        --tag cisco-i18n \
         --tag viz | jq -r '.projects[].tags[] | "\(.name)=\(.time / 36 | round * 0.01)"'
     printf "\n"
     watson report --no-pager --json --from "$year"-"$month"-01 --to "$year"-"$month-$lastday" --project boxtribute \
@@ -114,10 +116,12 @@ wb() {
         --ignore-tag viz \
         --ignore-tag prototyping \
         --ignore-tag release-coordination \
+        --ignore-tag cisco \
         --ignore-tag cisco-data \
         --ignore-tag cisco-sheets \
         --ignore-tag cisco-coord \
         --ignore-tag cisco-usertraining \
+        --ignore-tag cisco-i18n \
         --ignore-tag basic-maintenance | jq -r '.projects[].tags[] | "\(.name)=\(.time / 36 | round * 0.01)"'
 }
 
