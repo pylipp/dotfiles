@@ -23,23 +23,19 @@ if groups $USER | grep -q sudo; then
     sudo apt-get install -y wget git
 fi
 
-rm -f ~/.vimrc ~/.vim
-ln -s ~/.files/vimrc ~/.vimrc
-ln -s ~/.files/vim ~/.vim
-# vim +qa
-
-systems=(aspire)
+systems=(aspire philipp-thinkpad)
 if printf '%s\n' "${systems[@]}" | grep -q -P "$(hostname)"; then
-    # vim +PlugInstall +qa < /dev/tty
+    command -v nvim 2>&1 && nvim +PlugInstall +qa < /dev/tty
 
     command -v wget bash 2>&1 || { echo "sdd dependencies not installed"; exit 1; }
-    sdd install $(xargs < ~/.files/systems/"$(hostname)"/sdd.txt)
+    ~/.local/bin/sdd install $(xargs < ~/.files/systems/"$(hostname)"/sdd.txt)
 else
     echo "Unknown system..."
-    echo "Skipping installation of vim plugins, sdd apps, and pipx apps"
-    # sdd install bat delta diff-so-fancy direnv fd fzf hub jq pipx=0.15.1.3 ripgrep shellcheck symlinks tmux
+    echo "Installing some sdd apps..."
+    ~/.local/bin/sdd install bat delta diff-so-fancy direnv fd fzf gh jq nvim ripgrep shellcheck symlinks
 fi
 
-# pipx install docker-compose qr-filetransfer==2.7 watson==1.8.0 financeager==0.23.1.0 git+https://github.com/pylipp/virtualenvwrapper@96ecc8afe3d9fb059bf16babbe16a7af1dc4dd3c
+# pipx install git+https://github.com/pylipp/virtualenvwrapper@96ecc8afe3d9fb059bf16babbe16a7af1dc4dd3c
+# uv tool install td-watson financeager
 
 echo "Set up .files/global_gituser!"
