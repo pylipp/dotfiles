@@ -4,13 +4,24 @@ This is a collection of setup scripts, configuration files and notes that I find
 
 ## Installation
 
+### Fundamentals
+
+1. copy SSH keys into ~/.ssh and `chmod 600 ~/.ssh/id_rsa`
+1. copy GPG files into ~/.gnupg and `chown -R $(whoami) ~/.gnupg` and `find ~/.gnupg -type d -exec chmod 700 {} \;`
+1. copy password store into ~/.password-store
+1. start SSH agent and add key (see `extra_shrc`)
+1. `git clone git@github.com:pylipp/dotfiles`
+1. Install [Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) with [post-install](https://docs.docker.com/engine/install/linux-postinstall#add-your-user-to-the-docker-group) steps
+1. Install tmux
+1. Install uv
+1. Install nvm
+
 ### Development utilities
 
 This will install and set up terminal programs like vim, zsh, tmux and some more tools.
 
 When setting up a vanilla system (Debian based, i.e. Ubuntu 14.04 and 16.04 as well as Stretch), I do:
 
-    git clone --recursive https://github.com/pylipp/dotfiles ~/.files
     bash ~/.files/setup/basic_setup.bash
 
 ### Desktop environment
