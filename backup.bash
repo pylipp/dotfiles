@@ -62,6 +62,7 @@ borg create --verbose --stats --compression lz4 \
     .files/local_* \
     .files/global_gituser \
     .gnupg \
+    .password-store \
     .ssh \
     \
     .mozilla/firefox \
