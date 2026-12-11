@@ -1,13 +1,13 @@
 sdd_install() {
-    for rcfile in ycm_extra_conf.py gitconfig bashrc bash_profile \
+    for rcfile in gitconfig bashrc bash_profile \
         i3 xinitrc dir_colors latexmkrc tigrc inputrc \
         mailcap profile zprofile xprofile \
-        vintrc.yaml pypirc dialogrc
+        pypirc dialogrc
     do
         link_path=~/.$rcfile
         ln -fs ~/.files/$rcfile "$link_path"
     done
-    
+
     mkdir -p ~/.config/zathura
     ln -fs ~/.files/zathurarc ~/.config/zathura/zathurarc
     mkdir -p ~/.config/ptpython
@@ -37,17 +37,19 @@ sdd_install() {
     ln -fs ~/.files/direnvrc ~/.config/direnv/direnvrc
     ln -fs ~/.files/ctags ~/.ctags.d
     ln -fs ~/.files/trl_config.json ~/.config/trl_config.json
+    ln -fs ~/.files/vimrc ~/.vimrc
+    ln -fs ~/.files/vim ~/.vim
 }
 
 sdd_uninstall() {
-    for rcfile in ycm_extra_conf.py gitconfig bashrc bash_profile \
+    for rcfile in gitconfig bashrc bash_profile \
         i3 xinitrc dir_colors latexmkrc tigrc \
         mailcap profile zprofile xprofile \
-        vintrc.yaml dialogrc
+        dialogrc
     do
         link_path=~/.$rcfile
         rm -fv "$link_path"
     done
 
-    rm -rvf ~/.config/zathura/zathurarc ~/.config/ptpython/config.py ~/.config/pudb/pudb.cfg ~/.config/feh ~/.local/share/applications ~/.config/mpv ~/.config/git ~/.config/htop ~/.config/gitui ~/.config/gh ~/.config/direnv ~/.ctags.d ~/.config/trl_config.json
+    rm -rvf ~/.config/zathura/zathurarc ~/.config/ptpython/config.py ~/.config/pudb/pudb.cfg ~/.config/feh ~/.local/share/applications ~/.config/mpv ~/.config/git ~/.config/htop ~/.config/gitui ~/.config/gh ~/.config/direnv ~/.ctags.d ~/.config/trl_config.json ~/.vimrc ~/.vim
 }
